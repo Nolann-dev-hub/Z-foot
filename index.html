@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="api-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z-FOOT | Le foot en direct</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<style id="zf-critical-loader">
+#zf-loader{position:fixed;inset:0;z-index:2147483647;background:#080b0f;color:#f3f6f5;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;pointer-events:auto;font-family:Arial,sans-serif}
+#zf-loader.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+#zf-loader .zf-loader-inner{width:min(430px,78vw);text-align:center}
+#zf-loader .zf-loader-logo img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important;display:block;margin:0 auto 8px}
+#zf-loader .zf-loader-logo{font-size:clamp(40px,10vw,64px);font-weight:900;letter-spacing:-2px}
+#zf-loader .zf-loader-sub{margin-top:7px;font-size:9px;font-weight:800;letter-spacing:3px;color:#76808b}
+#zf-loader .zf-loader-track{height:5px;margin:28px 0 0;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+#zf-loader .zf-loader-bar{height:100%;width:8%;background:#23e67e;border-radius:99px;animation:zfLoadPulse 1.15s ease-in-out infinite}
+@keyframes zfLoadPulse{0%{width:8%;transform:translateX(0)}50%{width:58%;transform:translateX(35%)}100%{width:8%;transform:translateX(0)}}
+#zf-loader .zf-loader-status{font-size:10px;color:#76808b;margin-top:13px;min-height:14px}
+#zf-fatal{position:fixed;inset:0;z-index:2147483646;background:#080b0f;color:#f3f6f5;display:none;align-items:center;justify-content:center;text-align:center;font-family:Arial,sans-serif;overflow:hidden}
+#zf-fatal.show{display:flex}
+.zf-error-page{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100vh;width:100%;padding:24px;box-sizing:border-box;position:relative;overflow:hidden;background-image:linear-gradient(rgba(2,7,12,.35),rgba(2,7,12,.62)),url("image.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.zf-error-page:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(34,232,120,.12),transparent 55%);pointer-events:none}
+.zf-error-page>*{position:relative;z-index:2}
+.zf-fatal-inner{width:min(520px,92vw);padding:36px 24px;border:1px solid rgba(255,255,255,.10);background:rgba(8,11,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+.zf-broken-ball{width:96px;height:96px;border:5px solid #f3f6f5;border-radius:50%;margin:0 auto 24px;position:relative;box-sizing:border-box;background:radial-gradient(circle at 50% 50%,transparent 0 17%,#f3f6f5 18% 20%,transparent 21%),radial-gradient(circle at 25% 30%,transparent 0 12%,#f3f6f5 13% 15%,transparent 16%),radial-gradient(circle at 74% 70%,transparent 0 10%,#f3f6f5 11% 13%,transparent 14%);filter:grayscale(1);transform:rotate(-8deg)}
+.zf-broken-ball:before,.zf-broken-ball:after{content:"";position:absolute;background:#080b0f;height:7px;border-radius:5px;transform:rotate(-28deg);left:18px;right:10px;top:43px;box-shadow:0 14px 0 #080b0f}.zf-broken-ball:after{transform:rotate(38deg);left:38px;right:20px;top:20px;height:6px;box-shadow:none}
+.zf-fatal-title{font-size:clamp(30px,7vw,46px);font-weight:900;letter-spacing:-1.7px;margin-bottom:10px}.zf-fatal-text{color:#89939d;font-size:14px;line-height:1.65;max-width:410px;margin:0 auto 24px}.zf-fatal-btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:#f3f6f5;color:#080b0f;border-radius:10px;padding:13px 24px;font-weight:900;cursor:pointer;min-width:160px;transition:transform .15s ease,opacity .15s ease}.zf-fatal-btn:hover{transform:translateY(-1px);opacity:.92}.zf-fatal-code{margin-top:14px;color:#59636d;font-size:11px}
+</style>
+<div id="zf-loader" class="zf-loader" aria-hidden="false">
+  <div class="zf-loader-inner">
+    <div class="zf-loader-logo"><img src="logo.svg" alt="Z-Foot"><span>Z-FOOT</span></div>
+    <div class="zf-loader-sub">FOOTBALL • LIVE • ANALYTICS</div>
+    <div class="zf-loader-track"><div id="zf-loader-bar" class="zf-loader-bar"></div></div>
+    <div id="zf-loader-status" class="zf-loader-status">Initialisation…</div>
+  </div>
+</div>
+<div id="zf-fatal" aria-hidden="true">
+  <div class="zf-error-page">
+  <div class="zf-fatal-inner">
+    <div class="zf-broken-ball" aria-hidden="true"></div>
+    <div class="zf-fatal-title">Oops, un problème est arrivé</div>
+    <p class="zf-fatal-text">Z-Foot n'a pas réussi à démarrer correctement. Le chargement a été arrêté pour éviter de laisser une page bloquée.</p>
+    <button class="zf-fatal-btn" type="button" onclick="window.location.reload()">Réessayer</button>
+    <div id="zf-fatal-code" class="zf-fatal-code"></div>
+  </div>
+  </div>
+</div>
+<script>
+(function(){
+  var fatalShown=false;
+  function showFatal(message){
+    if(fatalShown || window.__ZF_BOOT_COMPLETED) return;
+    fatalShown=true;
+    var loader=document.getElementById('zf-loader'), fatal=document.getElementById('zf-fatal'), code=document.getElementById('zf-fatal-code');
+    if(loader){loader.style.display='none';loader.setAttribute('aria-hidden','true');}
+    if(fatal){fatal.classList.add('show');fatal.setAttribute('aria-hidden','false');}
+    if(code) code.textContent=message ? 'Erreur de démarrage détectée.' : '';
+    document.body.classList.add('zf-fatal-active');
+  }
+  window.__ZF_SHOW_FATAL=showFatal;
+  window.__ZF_EARLY_LOADER_FINISH=function(message){ if(!window.__ZF_BOOT_COMPLETED) showFatal(message||'boot'); };
+  window.addEventListener('error',function(e){
+    if(window.__ZF_BOOT_COMPLETED || fatalShown) return;
+    if(e && e.target && e.target !== window) return;
+    setTimeout(function(){ if(!window.__ZF_BOOT_COMPLETED) showFatal('javascript'); },80);
+  });
+  window.addEventListener('unhandledrejection',function(){
+    if(window.__ZF_BOOT_COMPLETED || fatalShown) return;
+    setTimeout(function(){ if(!window.__ZF_BOOT_COMPLETED) showFatal('promise'); },80);
+  });
+})();
+</script>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-row">
+      <div class="logo-mark"><img src="logo.svg" alt="Z-Foot"></div>
+      <span class="logo-text">Z-FOOT</span>
+    </div>
+
+    <nav class="side-nav">
+      <div class="nav-group">
+        <a href="#" class="nav-item active" data-page="accueil">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+          <span>Accueil</span>
+        </a>
+        <a href="#" class="nav-item" data-page="decouvrir">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 3v4M21 5h-4"/></svg>
+          <span>Découvrir</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="direct">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          <span>En direct</span>
+          <em class="badge-live">LIVE</em>
+        </a>
+
+        <a href="#" class="nav-item" data-page="calendrier">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          <span>Calendrier</span>
+        </a>
+      </div>
+
+      <p class="nav-label">Analyse</p>
+      <div class="nav-group">
+        <a href="#" class="nav-item" data-page="predictions">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 3 5-8"/></svg>
+          <span>Prédictions</span>
+        </a>
+        <a href="#" class="nav-item" data-page="comparateur">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 8h4M6 12h6M6 16h3M18 8h-4M18 12h-6M18 16h-3"/></svg>
+          <span>Comparateur</span>
+        </a>
+      </div>
+
+      <p class="nav-label">Clubs</p>
+      <div class="nav-group">
+        <a href="#" class="nav-item" data-page="mesclubs">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.5 5.5L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+          <span>Mes clubs</span>
+          <em class="badge-count">0</em>
+        </a>
+      </div>
+
+      <p class="nav-label">Communauté</p>
+      <div class="nav-group">
+        <a href="#" class="nav-item" data-page="challenge">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.8 6 6.2.7-4.6 4.1 1.4 6.2-5.8-3.3-5.8 3.3 1.4-6.2L3 8.7 9.2 8z"/></svg>
+          <span>Challenge</span>
+        </a>
+        <a href="#" class="nav-item" data-page="quiz"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.8-1.5 1.2-1.5 2.2M12 17h.01"/></svg><span>Quiz du jour</span></a>
+      </div>
+
+      <p class="nav-label">Outils</p>
+      <div class="nav-group">
+        <a href="#" class="nav-item" data-page="trouver-match"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/></svg><span>Trouver un match</span></a>
+        <a href="#" class="nav-item" data-page="radar"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v4M20 12h-4"/></svg><span>Radar Z-Foot</span></a>
+        <a href="#" class="nav-item" data-page="cartes"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg><span>Cartes à partager</span></a>
+      </div>
+
+      <p class="nav-label">Classements</p>
+      <div class="nav-group">
+        <a href="#" class="nav-item" data-page="classements">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+          <span>Classements</span>
+        </a>
+      </div>
+
+      <p class="nav-label">Actualités</p>
+      <div class="nav-group">
+        <a href="#" class="nav-item" data-page="actualites">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <span>Actualités</span>
+        </a>
+      </div>
+    <p class="nav-label">Paramètres</p><div class="nav-group"><a href="#" class="nav-item" data-page="parametres"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><span>Paramètres</span></a></div></nav>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="search-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="global-search" type="search" placeholder="Rechercher un joueur, club, match, compétition..." autocomplete="off" aria-label="Rechercher">
+      </div>
+      <div class="top-icons">
+        <button class="icon-btn" id="notification-bell" title="Notifications" aria-label="Notifications"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+        <button class="icon-btn" title="Favoris"><svg class="ic" viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.3l7.1-.6L12 2l2.9 6.7 7.1.6-5.4 4.7 1.6 7z"/></svg></button>
+
+      </div>
+    </header>
+
+    <main class="content" id="content"></main>
+
+    <nav class="crumb-tabs" id="crumbTabs"></nav>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="#" class="bn-item active" data-page="accueil">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+    <span>Accueil</span>
+  </a>
+  <a href="#" class="bn-item" data-page="direct">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+    <span>En direct</span>
+  </a>
+  <a href="#" class="bn-item" data-page="classements">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+    <span>Classements</span>
+  </a>
+  <a href="#" class="bn-item" data-page="favoris">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.3l7.1-.6L12 2l2.9 6.7 7.1.6-5.4 4.7 1.6 7z"/></svg>
+    <span>Favoris</span>
+  </a>
+  <a href="#" class="bn-item" data-page="plus">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    <span>Plus</span>
+  </a>
+</nav>
+
+<div class="sidebar-scrim" id="scrim"></div>
+
+<script src="ai-config.js"></script>
+<script src="script.js"></script>
+<script src="search.js"></script>
+<script src="zfoot-v41-core.js"></script>
+<script src="zfoot-v41-upgrade.js"></script>
+</body>
+</html>

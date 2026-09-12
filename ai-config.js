@@ -1,0 +1,2 @@
+window.ZFOOT_BACKEND_URL = window.ZFOOT_BACKEND_URL || '';
+window.ZFOOT_AI_ENDPOINT = window.ZFOOT_AI_ENDPOINT || '';
